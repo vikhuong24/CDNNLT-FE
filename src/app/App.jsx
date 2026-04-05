@@ -1,6 +1,8 @@
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useState, useCallback } from "react";
+
 import "./user/styles/global.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Admin from "./admin/pages/admin.jsx";
 import Auth from "./user/pages/auth/auth.jsx";
 
@@ -25,38 +27,50 @@ const DEFAULT_USER = {
   bio: "",
 };
 
-export default function App() {
-  const [screen, setScreen] = useState("home");
+function AppContent() {
   const [loading, setLoading] = useState(false);
   const [user, setUser] = useState(DEFAULT_USER);
 
-  const showLoadingThen = useCallback((dest) => {
+  const location = useLocation();
+
+  const showLoadingThen = useCallback((navigate) => {
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
-      setScreen(dest);
+      navigate();
     }, 3500);
   }, []);
 
+  const hideNavRoutes = ["/login", "/admin"];
+  const showNav = !hideNavRoutes.includes(location.pathname);
+
   return (
     <div id="suky-root">
-      <Nav screen={screen} setScreen={setScreen} user={user} />
+      {showNav && <Nav user={user} />}
+
       <LoadingOverlay visible={loading} />
 
-      {screen === "home" && (
-        <HomeScreen setScreen={setScreen} showLoadingThen={showLoadingThen} />
-      )}
-      {screen === "library" && (
-        <LibraryScreen showLoadingThen={showLoadingThen} />
-      )}
-      {screen === "workspace" && (
-        <WorkspaceScreen showLoadingThen={showLoadingThen} />
-      )}
-      {screen === "ai" && <AIScreen setScreen={setScreen} />}
-      {screen === "admin" && <AdminScreen />}
-      {screen === "profile" && <ProfileScreen user={user} setUser={setUser} />}
-      {screen === "login" && <Auth setUser={setUser} setScreen={setScreen} />}
-      {screen === "admin" && <Admin setScreen={setScreen} />}
+      <Routes>
+        <Route path="/" element={<HomeScreen />} />
+        <Route path="/library" element={<LibraryScreen />} />
+        <Route path="/workspace" element={<WorkspaceScreen />} />
+        <Route path="/ai" element={<AIScreen />} />
+        <Route
+          path="/profile"
+          element={<ProfileScreen user={user} setUser={setUser} />}
+        />
+
+        <Route path="/login" element={<Auth />} />
+        <Route path="/admin" element={<Admin />} />
+      </Routes>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   );
 }
