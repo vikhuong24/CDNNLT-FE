@@ -1,0 +1,84 @@
+import { useState } from "react";
+import SocialLogin from "../../components/login/SocialLogin";
+import styles from "./auth.module.scss";
+
+export default function Auth() {
+  const [activeTab, setActiveTab] = useState("login");
+
+  return (
+    <div className={styles.authContainer}>
+      <div className={styles.authBox}>
+        <div className={styles.logo}>
+          Sử<span>Ký</span> AI
+        </div>
+
+        <div className={styles.tabHeader}>
+          <button
+            className={`${styles.tabBtn} ${activeTab === "login" ? styles.active : ""}`}
+            onClick={() => setActiveTab("login")}
+          >
+            Đăng nhập
+          </button>
+          <button
+            className={`${styles.tabBtn} ${activeTab === "register" ? styles.active : ""}`}
+            onClick={() => setActiveTab("register")}
+          >
+            Đăng ký
+          </button>
+        </div>
+
+        <div className={styles.formContent}>
+          {activeTab === "login" ? (
+            <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
+              <div className={styles.inputGroup}>
+                <label>Email / Tên đăng nhập</label>
+                <input type="text" placeholder="Nhập email của bạn" />
+              </div>
+              <div className={styles.inputGroup}>
+                <label>Mật khẩu</label>
+                <input type="password" placeholder="••••••••" />
+              </div>
+              <div className={styles.options}>
+                <label className={styles.checkbox}>
+                  <input type="checkbox" /> Ghi nhớ
+                </label>
+                <span className={styles.forgot}>Quên mật khẩu?</span>
+              </div>
+              <button type="submit" className={styles.submitBtn}>
+                Vào thế giới sử học
+              </button>
+            </form>
+          ) : (
+            <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
+              <div className={styles.inputGroup}>
+                <label>Họ và tên</label>
+                <input type="text" placeholder="Nhập họ và tên" />
+              </div>
+              <div className={styles.inputGroup}>
+                <label>Email</label>
+                <input type="email" placeholder="example@mail.com" />
+              </div>
+              <div className={styles.inputGroup}>
+                <label>Mật khẩu</label>
+                <input type="password" placeholder="Tối thiểu 8 ký tự" />
+              </div>
+              <button type="submit" className={styles.submitBtn}>
+                Tạo tài khoản
+              </button>
+            </form>
+          )}
+
+          <div className={styles.divider}>
+            <span>Hoặc</span>
+          </div>
+
+          <SocialLogin />
+        </div>
+
+        <p className={styles.footerText}>
+          Bằng việc tiếp tục, bạn đồng ý với Điều khoản dịch vụ của SửKý AI.
+        </p>
+      </div>
+    </div>
+  );
+}

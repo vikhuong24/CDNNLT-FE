@@ -1,16 +1,19 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap");
 
 :root {
-  --gold: #c9a84c;
-  --gold-light: #e8c97a;
-  --red: #b5352a;
-  --dark: #0d0b07;
-  --dark-2: #171410;
-  --dark-3: #211e18;
-  --text: #f0e8d8;
-  --text-dim: #6b6050;
-  --text-muted: #9a8f7c;
-  --border: rgba(201, 168, 76, 0.2);
+  --gold: #c9a84c; // màu vàng chính: nút sửa, icon, border nổi bật
+  --gold-light: #e8c97a; // vàng sáng hơn: hover button
+  --red: #b5352a; // màu nút xóa
+
+  --dark: #0d0b07; // nền ngoài cùng của toàn website (body/html)
+  --dark-2: #171410; // nền chính của trang admin
+  --dark-3: #211e18; // nền card, table, popup, box
+
+  --text: #f0e8d8; // màu chữ chính (trắng vàng)
+  --text-dim: #6b6050; // chữ phụ, subtitle
+  --text-muted: #9a8f7c; // chữ nhạt hơn
+
+  --border: rgba(201, 168, 76, 0.2); // viền box / input / table
 }
 
 :global {
