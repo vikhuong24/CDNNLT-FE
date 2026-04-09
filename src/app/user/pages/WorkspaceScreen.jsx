@@ -1,16 +1,24 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import { FaChartBar, FaBookOpen, FaMap, FaCloudUploadAlt, FaRocket } from "react-icons/fa";
 import "../styles/WorkspaceScreen.css";
 
 const OUTPUT_OPTIONS = [
-  { icon: "📊", label: "Bài Slide",    desc: "PowerPoint / PDF" },
-  { icon: "📖", label: "Truyện tranh", desc: "Manga / Webtoon"  },
-  { icon: "🎴", label: "Infographic",  desc: "Timeline / Map"   },
+  { icon: <FaChartBar />, label: "Bài Slide",    desc: "PowerPoint / PDF" },
+  { icon: <FaBookOpen />, label: "Truyện tranh", desc: "Manga / Webtoon"  },
+  { icon: <FaMap />,      label: "Infographic",  desc: "Timeline / Map"   },
 ];
 
 const FILE_TYPES = ["PDF", "DOCX", "TXT", "PPTX", "JPG"];
 
-export default function WorkspaceScreen({ showLoadingThen }) {
+export default function WorkspaceScreen() {
   const [selectedOutput, setSelectedOutput] = useState(0);
+  const navigate = useNavigate();
+  const fileInputRef = useRef(null);
+
+  const handleUploadClick = () => {
+    fileInputRef.current?.click();
+  };
 
   return (
     <div className="workspace">
@@ -22,8 +30,16 @@ export default function WorkspaceScreen({ showLoadingThen }) {
         </p>
 
         {/* Upload Zone */}
-        <div className="upload-zone">
-          <div className="upload-zone__icon">📁</div>
+        <div className="upload-zone" onClick={handleUploadClick}>
+          <input 
+            type="file" 
+            ref={fileInputRef} 
+            style={{ display: 'none' }} 
+            accept=".pdf,.docx,.txt,.pptx,.jpg,.jpeg,.png" 
+          />
+          <div className="upload-zone__icon">
+            <FaCloudUploadAlt style={{ color: 'var(--gold)' }} />
+          </div>
           <div className="upload-zone__title">Kéo thả file vào đây</div>
           <div className="upload-zone__sub">
             hoặc click để chọn file từ máy tính
@@ -63,9 +79,9 @@ export default function WorkspaceScreen({ showLoadingThen }) {
         {/* Start Button */}
         <button
           className="start-btn"
-          onClick={() => showLoadingThen("ai")}
+          onClick={() => navigate("/ai")}
         >
-          🚀  Bắt đầu tạo với AI
+          <FaRocket style={{ marginRight: '8px' }} /> Bắt đầu tạo với AI
         </button>
       </div>
     </div>

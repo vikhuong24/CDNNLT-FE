@@ -81,3 +81,41 @@
 .text {
   line-height: 1;
 }
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    padding: 16px;
+    border-right: none;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+    align-items: center;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  
+  .sidebar::-webkit-scrollbar { display: none; }
+  
+  .logo {
+    padding: 0 20px 0 0;
+    margin-bottom: 0;
+    font-size: 1.5rem;
+  }
+  
+  .label {
+    display: none;
+  }
+  
+  .item {
+    padding: 10px 16px;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+  }
+  
+  .active {
+    border-left-color: transparent;
+    border-bottom-color: #c9a84c;
+  }
+}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { LuEye, LuEyeOff } from "react-icons/lu";
 import Sidebar from "../components/sidebar/SideBar";
 import DashboardCard from "../components/dashboardcard/DashboardCard";
 import EventItem from "../components/eventitem/EventItem";
@@ -10,7 +11,10 @@ import imgQThanh from "../assets/images/qthanh.png";
 
 export default function Admin() {
   const [activeTab, setActiveTab] = useState("events");
-  const [showForm, setShowForm] = useState(false);
+  const [showEventForm, setShowEventForm] = useState(false);
+  const [showCategoryForm, setShowCategoryForm] = useState(false);
+  const [showUserForm, setShowUserForm] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const renderContent = () => {
     switch (activeTab) {
@@ -88,11 +92,16 @@ export default function Admin() {
                 className={styles.searchInput}
               />
 
-              <select className={styles.filterSelect}>
-                <option>Tất cả trạng thái</option>
-                <option>Đang hoạt động</option>
-                <option>Ngừng hoạt động</option>
-              </select>
+              <div style={{ display: 'flex', gap: '16px' }}>
+                <select className={styles.filterSelect}>
+                  <option>Tất cả trạng thái</option>
+                  <option>Đang hoạt động</option>
+                  <option>Ngừng hoạt động</option>
+                </select>
+                <button className={styles.btn_add} onClick={() => setShowUserForm(true)}>
+                  + Thêm người dùng mới
+                </button>
+              </div>
             </div>
 
             <table className={styles.adminTable}>
@@ -126,6 +135,125 @@ export default function Admin() {
                 </tr>
               </tbody>
             </table>
+
+            {showUserForm && (
+              <div className={styles.modalOverlay}>
+                <div className={styles.modalBoxLarge}>
+                  <h2>Thêm người dùng mới</h2>
+                  <div className={styles.formGrid}>
+                    <input type="text" placeholder="Họ và tên" autoComplete="off" />
+                    <input type="email" placeholder="Email (duy nhất)" autoComplete="off" />
+                    
+                    <div style={{ position: 'relative' }}>
+                      <input 
+                        type={showPassword ? "text" : "password"} 
+                        placeholder="Mật khẩu" 
+                        autoComplete="new-password"
+                      />
+                      <div 
+                        onClick={() => setShowPassword(!showPassword)}
+                        style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer', color: '#9a8f7c', display: 'flex' }}
+                      >
+                       {showPassword ? <LuEyeOff size={18} /> : <LuEye size={18} />}
+                      </div>
+                    </div>
+                    
+                    <input type="number" placeholder="Số điểm Credits" />
+                    
+                    <select>
+                      <option value="">Chọn vai trò...</option>
+                      <option value="user">Người dùng (User)</option>
+                      <option value="admin">Quản trị viên (Admin)</option>
+                    </select>
+                    
+                    <select>
+                      <option value="">Phương thức đăng nhập...</option>
+                      <option value="local">Tài khoản thường (Local)</option>
+                      <option value="google">Google</option>
+                      <option value="facebook">Facebook</option>
+                    </select>
+                  </div>
+                  <div className={styles.formActions}>
+                    <button className={styles.btn_add}>Lưu người dùng</button>
+                    <button
+                      className={styles.btn_close}
+                      onClick={() => setShowUserForm(false)}
+                    >
+                      Đóng
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+
+      case "categories":
+        return (
+          <div className={styles.fadeUp}>
+            <h1 className={styles.title}>Danh mục</h1>
+            <p className={styles.subtitle}>Quản lý phân loại sự kiện / bài viết</p>
+
+            <div className={styles.userToolbar}>
+              <input
+                type="text"
+                placeholder="Tìm kiếm danh mục..."
+                className={styles.searchInput}
+              />
+              <button className={styles.btn_add} onClick={() => setShowCategoryForm(true)}>
+                + Thêm danh mục
+              </button>
+            </div>
+
+            <table className={styles.adminTable}>
+              <thead>
+                <tr>
+                  <th>Tên danh mục</th>
+                  <th>Mô tả</th>
+                  <th>Sự kiện</th>
+                  <th>Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Triều đại phong kiến</td>
+                  <td>Các triều đại trong lịch sử Việt Nam</td>
+                  <td>120</td>
+                  <td className={styles.actionCell}>
+                    <button className={styles.btn_edit}>Sửa</button>
+                    <button className={styles.btn_del}>Xóa</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Trận chiến lịch sử</td>
+                  <td>Những trận đánh nổi bật</td>
+                  <td>85</td>
+                  <td className={styles.actionCell}>
+                    <button className={styles.btn_edit}>Sửa</button>
+                    <button className={styles.btn_del}>Xóa</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            {showCategoryForm && (
+              <div className={styles.modalOverlay}>
+                <div className={styles.modalBoxLarge} style={{ width: '500px' }}>
+                  <h2>Thêm danh mục mới</h2>
+                  <input placeholder="Tên danh mục" />
+                  <textarea rows="4" placeholder="Mô tả danh mục" />
+                  <div className={styles.formActions}>
+                    <button className={styles.btn_add}>Lưu danh mục</button>
+                    <button
+                      className={styles.btn_close}
+                      onClick={() => setShowCategoryForm(false)}
+                    >
+                      Đóng
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         );
 
@@ -139,7 +267,7 @@ export default function Admin() {
               <div className={styles.eventWrapper}>
                 <EventItem
                   title="Khởi nghĩa Hai Bà Trưng"
-                  year="40 SCN"
+                  desc="Cuộc khởi nghĩa đầu tiên của phụ nữ Việt Nam chống lại ách đô hộ nhà Hán do Trưng Trắc và Trưng Nhị lãnh đạo."
                   status="Đã đăng"
                   image={imgBHT}
                 />
@@ -152,7 +280,7 @@ export default function Admin() {
               <div className={styles.eventWrapper}>
                 <EventItem
                   title="Chiến thắng Điện Biên Phủ"
-                  year="1954"
+                  desc="Trận quyết chiến chiến lược kết thúc thắng lợi kháng chiến chống Pháp, chấn động địa cầu."
                   status="Đã đăng"
                   image={imgDBP}
                 />
@@ -165,7 +293,7 @@ export default function Admin() {
               <div className={styles.eventWrapper}>
                 <EventItem
                   title="Đại phá quân Thanh"
-                  year="1788"
+                  desc="Vua Quang Trung tiến quân thần tốc vây đánh đồn Ngọc Hồi, Đống Đa làm nên chiến thắng lịch sử."
                   status="Nháp"
                   image={imgQThanh}
                 />
@@ -175,24 +303,33 @@ export default function Admin() {
                 </div>
               </div>
 
-              <div className={styles.addCard} onClick={() => setShowForm(true)}>
+              <div className={styles.addCard} onClick={() => setShowEventForm(true)}>
                 <span className={styles.plus}>+</span>
                 <p>Thêm sự kiện</p>
               </div>
             </div>
 
-            {showForm && (
+            {showEventForm && (
               <div className={styles.modalOverlay}>
                 <div className={styles.modalBoxLarge}>
                   <h2>Đăng sự kiện lịch sử mới</h2>
 
                   <div className={styles.formGrid}>
                     <input placeholder="Tiêu đề sự kiện" />
-                    <input placeholder="Mốc thời gian" />
+                    <input placeholder="Năm bắt đầu (VD: 1954)" />
+                    <input placeholder="Năm kết thúc (VD: Dấu - hoặc để trống)" />
                     <input placeholder="Nhân vật chính" />
                     <input placeholder="Địa điểm" />
-                    <input placeholder="Danh mục" />
-                    <input placeholder="Thời đại / Triều đại" />
+                    <select>
+                      <option value="">Chọn danh mục...</option>
+                      <option value="1">Triều đại phong kiến</option>
+                      <option value="2">Trận chiến lịch sử</option>
+                    </select>
+                    <select>
+                      <option value="">Trạng thái...</option>
+                      <option value="published">Đã đăng</option>
+                      <option value="draft">Nháp</option>
+                    </select>
                   </div>
 
                   <textarea rows="4" placeholder="Mô tả ngắn sự kiện" />
@@ -210,7 +347,7 @@ export default function Admin() {
                     <button className={styles.btn_add}>Đăng sự kiện</button>
                     <button
                       className={styles.btn_close}
-                      onClick={() => setShowForm(false)}
+                      onClick={() => setShowEventForm(false)}
                     >
                       Đóng
                     </button>

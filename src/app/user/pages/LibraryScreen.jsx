@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FaLandmark, FaSearch, FaChartBar, FaBookOpen } from "react-icons/fa";
 import { EVENTS } from "../data/constants";
 import "../styles/LibraryScreen.css";
 
@@ -9,7 +10,11 @@ function EventCard({ ev, onAction }) {
   return (
     <div className="event-card">
       <div className="event-card__thumb" style={{ background: ev.bg }}>
-        <div className="event-card__thumb-inner">{ev.emoji}</div>
+        {ev.img ? (
+          <img src={ev.img} alt={ev.title} className="event-card__thumb-inner" style={{ objectFit: 'cover' }} />
+        ) : (
+          <div className="event-card__thumb-inner">{ev.emoji}</div>
+        )}
         <div className="event-card__era">{ev.era}</div>
       </div>
 
@@ -19,10 +24,10 @@ function EventCard({ ev, onAction }) {
 
         <div className="event-card__actions">
           <button className="btn-sm btn-sm--gold" onClick={onAction}>
-            📊 Tạo Slide
+            <FaChartBar style={{ marginRight: '6px' }} /> Tạo Slide
           </button>
           <button className="btn-sm btn-sm--red" onClick={onAction}>
-            📖 Tạo Truyện tranh
+            <FaBookOpen style={{ marginRight: '6px' }} /> Tạo Truyện tranh
           </button>
         </div>
       </div>
@@ -38,18 +43,25 @@ export default function LibraryScreen({ showLoadingThen }) {
     <div className="library">
       {/* Header */}
       <div className="library__header">
-        <h1 className="page-title">🏛 Thư viện Lịch sử</h1>
+        <h1 className="page-title">
+          <FaLandmark style={{ marginRight: '10px', color: 'var(--gold)', verticalAlign: 'middle' }} /> 
+          Thư viện Lịch sử
+        </h1>
         <p className="page-subtitle">
           Khám phá kho tư liệu lịch sử được biên soạn cẩn thận — sẵn sàng để
           biến thành Slide hoặc Truyện tranh
         </p>
 
         <div className="search-filter-bar">
-          <input
-            className="search-input"
-            type="text"
-            placeholder="🔍  Tìm kiếm sự kiện lịch sử..."
-          />
+          <div className="search-input-wrapper" style={{ position: 'relative', flex: 1, minWidth: '260px' }}>
+            <FaSearch style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-dim)' }} />
+            <input
+              className="search-input"
+              type="text"
+              placeholder="Tìm kiếm sự kiện lịch sử..."
+              style={{ paddingLeft: '40px', width: '100%' }}
+            />
+          </div>
           <div className="filter-chips">
             {CHIPS.map((c) => (
               <button

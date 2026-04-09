@@ -5,6 +5,7 @@ import {
   LuBookOpen,
   LuKey,
   LuSettings,
+  LuList
 } from "react-icons/lu";
 
 export default function Sidebar({ activeTab, setActiveTab }) {
@@ -20,7 +21,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
       items: [
         { key: "users", label: "Người dùng", icon: <LuUsers /> },
         { key: "events", label: "Sự kiện lịch sử", icon: <LuBookOpen /> },
-        { key: "analytics", label: "Phân tích", icon: "x" },
+        { key: "categories", label: "Danh mục", icon: <LuList /> },
       ],
     },
     {

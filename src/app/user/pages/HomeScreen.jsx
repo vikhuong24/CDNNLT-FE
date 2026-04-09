@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router-dom";
+import { FaLandmark, FaPen } from "react-icons/fa";
 import { RECENT_WORKS } from "../data/constants";
 import "../styles/HomeScreen.css";
 
@@ -10,7 +12,11 @@ function WorkCard({ work, onClick }) {
           className="work-card__thumb-bg"
           style={{ background: work.bg }}
         >
-          {work.emoji}
+          {work.img ? (
+            <img src={work.img} alt={work.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          ) : (
+            work.emoji
+          )}
         </div>
         <span className={`work-card__badge work-card__badge--${work.badgeKey}`}>
           {work.badge}
@@ -29,6 +35,8 @@ function WorkCard({ work, onClick }) {
 
 // ─── HomeScreen ───
 export default function HomeScreen({ setScreen, showLoadingThen }) {
+  const navigate = useNavigate();
+  
   return (
     <div className="home">
       {/* ── Hero ── */}
@@ -55,15 +63,15 @@ export default function HomeScreen({ setScreen, showLoadingThen }) {
           <div className="hero__cta fade-up-4">
             <button
               className="btn-primary"
-              onClick={() => setScreen("library")}
+              onClick={() => navigate("/library")}
             >
-              🏛 Khám phá Sự kiện Lịch sử
+              <FaLandmark style={{ marginRight: '8px' }} /> Khám phá Sự kiện Lịch sử
             </button>
             <button
               className="btn-secondary"
-              onClick={() => setScreen("workspace")}
+              onClick={() => navigate("/workspace")}
             >
-              ✍ Tạo từ nội dung của bạn
+              <FaPen style={{ marginRight: '8px' }} /> Tạo từ nội dung của bạn
             </button>
           </div>
         </div>
@@ -71,9 +79,9 @@ export default function HomeScreen({ setScreen, showLoadingThen }) {
         {/* Stats */}
         <div className="hero__stats fade-up-5">
           {[
-            { num: "48+",  label: "Sự kiện lịch sử" },
+            { num: "48+", label: "Sự kiện lịch sử" },
             { num: "2.4K", label: "Slide đã tạo" },
-            { num: "890",  label: "Truyện tranh" },
+            { num: "890", label: "Truyện tranh" },
           ].map((s) => (
             <div key={s.label}>
               <div className="stat-item__num">{s.num}</div>
@@ -95,7 +103,7 @@ export default function HomeScreen({ setScreen, showLoadingThen }) {
             <WorkCard
               key={i}
               work={w}
-              onClick={() => w.goAi && showLoadingThen("ai")}
+              onClick={() => w.goAi && navigate("/ai")}
             />
           ))}
         </div>

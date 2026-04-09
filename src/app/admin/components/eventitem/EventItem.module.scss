@@ -5,6 +5,9 @@
   overflow: hidden;
   cursor: pointer;
   transition: all 0.25s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 
   &:hover {
     border-color: #c9a84c;
@@ -17,7 +20,7 @@
 }
 
 .cmsThumb {
-  height: 300px;
+  height: 200px;
   overflow: hidden;
   background: rgba(0, 0, 0, 0.3);
   border-bottom: 1px solid rgba(201, 168, 76, 0.1);
@@ -31,24 +34,39 @@
 }
 
 .cmsBody {
-  padding: 18px;
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
 }
 
 .cmsTitle {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  margin-bottom: 6px;
   color: #f0e8d8;
   font-family: "Cormorant Garamond", serif;
+  line-height: 1.2;
 }
 
-.cmsMeta {
-  font-size: 1.2rem;
+.cmsDesc {
+  flex: 1;
+  font-size: 0.9em;
   color: #8d816e;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-weight: 400;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
 }
 
 .published {
@@ -58,6 +76,7 @@
   font-weight: 600;
   background: rgba(106, 175, 122, 0.12);
   color: #84c794;
+  white-space: nowrap;
 }
 
 .draft {
@@ -67,4 +86,5 @@
   font-weight: 600;
   background: rgba(201, 168, 76, 0.12);
   color: #e8c97a;
+  white-space: nowrap;
 }
