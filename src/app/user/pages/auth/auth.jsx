@@ -1,17 +1,22 @@
 import { useState } from "react";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 import SocialLogin from "../../components/login/SocialLogin";
 import styles from "./auth.module.scss";
 
 export default function Auth() {
   const [activeTab, setActiveTab] = useState("login");
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showRegisterPassword, setShowRegisterPassword] = useState(false);
 
   return (
     <div className={styles.authContainer}>
       <div className={styles.authImagePanel}>
-        {/* The background image is set in CSS */}
         <div className={styles.imageOverlay}>
           <h2>Hành Trình Gìn Giữ Lịch Sử</h2>
-          <p>Cùng nhau khám phá và làm sống lại những trang sử hào hùng của dân tộc Việt Nam.</p>
+          <p>
+            Cùng nhau khám phá và làm sống lại những trang sử hào hùng của dân
+            tộc Việt Nam.
+          </p>
         </div>
       </div>
       <div className={styles.authFormPanel}>
@@ -37,14 +42,29 @@ export default function Auth() {
 
           <div className={styles.formContent}>
             {activeTab === "login" ? (
-              <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
+              <form
+                className={styles.form}
+                onSubmit={(e) => e.preventDefault()}
+              >
                 <div className={styles.inputGroup}>
                   <label>Email / Tên đăng nhập</label>
                   <input type="text" placeholder="Nhập email của bạn" />
                 </div>
                 <div className={styles.inputGroup}>
                   <label>Mật khẩu</label>
-                  <input type="password" placeholder="••••••••" />
+                  <div className={styles.passwordInputWrapper}>
+                    <input
+                      type={showLoginPassword ? "text" : "password"}
+                      placeholder="••••••••"
+                    />
+                    <button
+                      type="button"
+                      className={styles.eyeBtn}
+                      onClick={() => setShowLoginPassword(!showLoginPassword)}
+                    >
+                      {showLoginPassword ? <FaEyeSlash /> : <FaEye />}
+                    </button>
+                  </div>
                 </div>
                 <div className={styles.options}>
                   <label className={styles.checkbox}>
@@ -57,7 +77,10 @@ export default function Auth() {
                 </button>
               </form>
             ) : (
-              <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
+              <form
+                className={styles.form}
+                onSubmit={(e) => e.preventDefault()}
+              >
                 <div className={styles.inputGroup}>
                   <label>Họ và tên</label>
                   <input type="text" placeholder="Nhập họ và tên" />
@@ -68,7 +91,19 @@ export default function Auth() {
                 </div>
                 <div className={styles.inputGroup}>
                   <label>Mật khẩu</label>
-                  <input type="password" placeholder="Tối thiểu 8 ký tự" />
+                  <div className={styles.passwordInputWrapper}>
+                    <input
+                      type={showRegisterPassword ? "text" : "password"}
+                      placeholder="Tối thiểu 8 ký tự"
+                    />
+                    <button
+                      type="button"
+                      className={styles.eyeBtn}
+                      onClick={() => setShowRegisterPassword(!showRegisterPassword)}
+                    >
+                      {showRegisterPassword ? <FaEyeSlash /> : <FaEye />}
+                    </button>
+                  </div>
                 </div>
                 <button type="submit" className={styles.submitBtn}>
                   Tạo tài khoản
